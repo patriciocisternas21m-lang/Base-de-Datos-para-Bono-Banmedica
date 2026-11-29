@@ -73,3 +73,13 @@ Al ejecutar el script completo sobre el set de datos de prueba, la tabla `REPORT
 4. Verificar la carga ejecutando:
    ```sql
    SELECT * FROM REPORTE ORDER BY NRO_BONO;
+
+---
+
+## Autores
+
+* **Patricio Cisternas**
+* **Benjamin Soto**
+* **Diego Valenzuela**
+
+
