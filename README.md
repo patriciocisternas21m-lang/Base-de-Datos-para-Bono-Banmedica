@@ -68,7 +68,7 @@ Al ejecutar el script completo sobre el set de datos de prueba, la tabla `REPORT
 ## Cómo Ejecutar el Script
 
 1. Abrir **Oracle SQL Developer** y conectarse a una instancia o esquema de usuario con permisos de creación de tablas (`CREATE TABLE`).
-2. Cargar el archivo `.sql` en una hoja de trabajo SQL (*SQL Worksheet*).
+2. Traspasar el code dentro del archivo `Bono Banmedica.txt` a un archivo `.sql` en una hoja de trabajo SQL (*SQL Worksheet*).
 3. Ejecutar el script completo como script (`F5`) para crear las tablas, poblar los registros de muestreo y generar la tabla `REPORTE`.
 4. Verificar la carga ejecutando:
    ```sql
