@@ -1,0 +1,222 @@
+--------------------------------------------------------
+-- 1. CREACIÓN DE TABLAS (DDL)
+--------------------------------------------------------
+
+CREATE TABLE PRESTADOR (
+    Rut_prestador VARCHAR2(15) PRIMARY KEY,
+    Nombre_prestador VARCHAR2(150)
+);
+
+CREATE TABLE PRESTACION (
+    cod_prestacion VARCHAR2(15) PRIMARY KEY,
+    Nombre_prestacion VARCHAR2(150)
+);
+
+CREATE TABLE BENEFICIARIO (
+    Rut_beneficiario VARCHAR2(15) PRIMARY KEY,
+    Rut_cotizante VARCHAR2(15),
+    Primer_Nombre VARCHAR2(50),
+    Segundo_Nombre VARCHAR2(50),
+    Primer_Apellido VARCHAR2(50),
+    Segundo_Apellido VARCHAR2(50)
+);
+
+CREATE TABLE TARIFA_PRESTACION (
+    Rut_prestador VARCHAR2(15),
+    cod_prestacion VARCHAR2(15),
+    Precio NUMBER,
+    PRIMARY KEY (Rut_prestador, cod_prestacion),
+    FOREIGN KEY (Rut_prestador) REFERENCES PRESTADOR(Rut_prestador),
+    FOREIGN KEY (cod_prestacion) REFERENCES PRESTACION(cod_prestacion)
+);
+
+CREATE TABLE BONO (
+    correlativo_bono NUMBER PRIMARY KEY,
+    Rut_beneficiario VARCHAR2(15),
+    Rut_titular VARCHAR2(15),
+    Cod_plan VARCHAR2(20),
+    Fecha_emision DATE,
+    Tipo_bono VARCHAR2(50),
+    Sucursal_emision VARCHAR2(100),
+    Rut_Prestador VARCHAR2(15),
+    FOREIGN KEY (Rut_beneficiario) REFERENCES BENEFICIARIO(Rut_beneficiario),
+    FOREIGN KEY (Rut_Prestador) REFERENCES PRESTADOR(Rut_prestador)
+);
+
+CREATE TABLE DETALLE_BONO (
+    correlativo_bono NUMBER,
+    cod_prestacion VARCHAR2(15),
+    Valor_Prestacion NUMBER,
+    Bonificacion NUMBER,
+    cantidad_prestaciones NUMBER,
+    Total_prestaciones NUMBER,
+    PRIMARY KEY (correlativo_bono, cod_prestacion),
+    FOREIGN KEY (correlativo_bono) REFERENCES BONO(correlativo_bono),
+    FOREIGN KEY (cod_prestacion) REFERENCES PRESTACION(cod_prestacion)
+);
+
+--------------------------------------------------------
+-- 2. INSERCIÓN DE DATOS (DML) MODIFICADOS
+--------------------------------------------------------
+
+-- ==========================================
+-- PRESTADORES (10 registros)
+-- ==========================================
+INSERT INTO PRESTADOR VALUES ('76111222-3', 'Laboratorio Bionet');
+INSERT INTO PRESTADOR VALUES ('77222333-4', 'Clinica Indisa');
+INSERT INTO PRESTADOR VALUES ('78333444-5', 'Hospital San Jose');
+INSERT INTO PRESTADOR VALUES ('79444555-6', 'Centro Medico Medicenter');
+INSERT INTO PRESTADOR VALUES ('80555666-7', 'Clinica Davila');
+INSERT INTO PRESTADOR VALUES ('81666777-8', 'Red Medica SUR');
+INSERT INTO PRESTADOR VALUES ('82777888-9', 'Hospital Naval');
+INSERT INTO PRESTADOR VALUES ('83888999-0', 'Clinica Vespucio');
+INSERT INTO PRESTADOR VALUES ('84999000-1', 'Centro Oftalmologico Vision');
+INSERT INTO PRESTADOR VALUES ('85000111-2', 'Laboratorio Blanco');
+
+-- ==========================================
+-- PRESTACIONES (10 registros)
+-- ==========================================
+INSERT INTO PRESTACION VALUES ('101003', 'CONSULTA NEUROLOGIA');
+INSERT INTO PRESTACION VALUES ('101004', 'CONSULTA PEDIATRIA');
+INSERT INTO PRESTACION VALUES ('302008', 'COLESTEROL TOTAL');
+INSERT INTO PRESTACION VALUES ('302015', 'HEMOGRAMA COMPLETO');
+INSERT INTO PRESTACION VALUES ('302050', 'TRIGLICERIDOS');
+INSERT INTO PRESTACION VALUES ('401010', 'ECOGRAFIA PELVICA');
+INSERT INTO PRESTACION VALUES ('401020', 'RADIOGRAFIA COLUMNA');
+INSERT INTO PRESTACION VALUES ('501005', 'TAC CEREBRO');
+INSERT INTO PRESTACION VALUES ('501010', 'RESONANCIA RODILLA');
+INSERT INTO PRESTACION VALUES ('601001', 'KINESIOTERAPIA RESPIRATORIA');
+
+-- ==========================================
+-- BENEFICIARIOS (10 registros)
+-- ==========================================
+INSERT INTO BENEFICIARIO VALUES ('15123456-7', '15123456-7', 'Carlos', 'Luis', 'Guzman', 'Farias');
+INSERT INTO BENEFICIARIO VALUES ('16234567-8', '15123456-7', 'Laura', 'Andrea', 'Guzman', 'Soto');
+INSERT INTO BENEFICIARIO VALUES ('17345678-9', '17345678-9', 'Miguel', 'Angel', 'Rios', 'Tapia');
+INSERT INTO BENEFICIARIO VALUES ('18456789-0', '18456789-0', 'Valeria', 'Paz', 'Campos', 'Lagos');
+INSERT INTO BENEFICIARIO VALUES ('19567890-1', '19567890-1', 'Diego', 'Alonso', 'Reyes', 'Molina');
+INSERT INTO BENEFICIARIO VALUES ('20678901-2', '20678901-2', 'Camila', 'Fernanda', 'Osorio', 'Salinas');
+INSERT INTO BENEFICIARIO VALUES ('21789012-3', '21789012-3', 'Felipe', 'Ignacio', 'Vargas', 'Rojas');
+INSERT INTO BENEFICIARIO VALUES ('22890123-4', '22890123-4', 'Natalia', 'Belen', 'Cordero', 'Pinto');
+INSERT INTO BENEFICIARIO VALUES ('23901234-5', '23901234-5', 'Matias', 'Nicolas', 'Vergara', 'Araya');
+INSERT INTO BENEFICIARIO VALUES ('24012345-6', '24012345-6', 'Daniela', 'Alejandra', 'Poblete', 'Rivas');
+
+-- ==========================================
+-- TARIFA DE PRESTACIONES (20 registros)
+-- ==========================================
+INSERT INTO TARIFA_PRESTACION VALUES ('76111222-3', '302008', 3500);
+INSERT INTO TARIFA_PRESTACION VALUES ('76111222-3', '302015', 4200);
+INSERT INTO TARIFA_PRESTACION VALUES ('76111222-3', '302050', 3100);
+INSERT INTO TARIFA_PRESTACION VALUES ('76111222-3', '101003', 35000);
+INSERT INTO TARIFA_PRESTACION VALUES ('76111222-3', '101004', 30000);
+INSERT INTO TARIFA_PRESTACION VALUES ('77222333-4', '101003', 38000);
+INSERT INTO TARIFA_PRESTACION VALUES ('77222333-4', '401010', 45000);
+INSERT INTO TARIFA_PRESTACION VALUES ('78333444-5', '401020', 25000);
+INSERT INTO TARIFA_PRESTACION VALUES ('78333444-5', '601001', 18000);
+INSERT INTO TARIFA_PRESTACION VALUES ('79444555-6', '501005', 95000);
+INSERT INTO TARIFA_PRESTACION VALUES ('80555666-7', '501010', 160000);
+INSERT INTO TARIFA_PRESTACION VALUES ('80555666-7', '101004', 32000);
+INSERT INTO TARIFA_PRESTACION VALUES ('81666777-8', '302008', 3600);
+INSERT INTO TARIFA_PRESTACION VALUES ('81666777-8', '302015', 4500);
+INSERT INTO TARIFA_PRESTACION VALUES ('82777888-9', '401010', 42000);
+INSERT INTO TARIFA_PRESTACION VALUES ('82777888-9', '501005', 90000);
+INSERT INTO TARIFA_PRESTACION VALUES ('83888999-0', '101003', 40000);
+INSERT INTO TARIFA_PRESTACION VALUES ('84999000-1', '101004', 28000);
+INSERT INTO TARIFA_PRESTACION VALUES ('85000111-2', '302050', 3300);
+INSERT INTO TARIFA_PRESTACION VALUES ('85000111-2', '601001', 20000);
+
+-- ==========================================
+-- BONOS (10 registros)
+-- ==========================================
+INSERT INTO BONO VALUES (80501, '15123456-7', '15123456-7', 'PL-ORO-24', TO_DATE('2026-01-10', 'YYYY-MM-DD'), 'AMBULATORIA', 'Sucursal Norte', '76111222-3');
+INSERT INTO BONO VALUES (80502, '17345678-9', '17345678-9', 'PL-PLATA-12', TO_DATE('2026-01-12', 'YYYY-MM-DD'), 'URGENCIA', 'Sucursal Centro', '77222333-4');
+INSERT INTO BONO VALUES (80503, '18456789-0', '18456789-0', 'PL-BRONCE-05', TO_DATE('2026-01-14', 'YYYY-MM-DD'), 'AMBULATORIA', 'Sucursal Sur', '78333444-5');
+INSERT INTO BONO VALUES (80504, '19567890-1', '19567890-1', 'PL-ORO-24', TO_DATE('2026-01-15', 'YYYY-MM-DD'), 'TELEMEDICINA', 'Plataforma Web', '79444555-6');
+INSERT INTO BONO VALUES (80505, '20678901-2', '20678901-2', 'PL-PLATA-12', TO_DATE('2026-01-16', 'YYYY-MM-DD'), 'HOSPITALIZACION', 'Sucursal Oriente', '80555666-7');
+INSERT INTO BONO VALUES (80506, '21789012-3', '21789012-3', 'PL-BRONCE-05', TO_DATE('2026-01-18', 'YYYY-MM-DD'), 'AMBULATORIA', 'Sucursal Poniente', '81666777-8');
+INSERT INTO BONO VALUES (80507, '22890123-4', '22890123-4', 'PL-ORO-24', TO_DATE('2026-01-20', 'YYYY-MM-DD'), 'URGENCIA', 'Sucursal Norte', '82777888-9');
+INSERT INTO BONO VALUES (80508, '23901234-5', '23901234-5', 'PL-PLATA-12', TO_DATE('2026-01-22', 'YYYY-MM-DD'), 'AMBULATORIA', 'Sucursal Centro', '83888999-0');
+INSERT INTO BONO VALUES (80509, '24012345-6', '24012345-6', 'PL-BRONCE-05', TO_DATE('2026-01-25', 'YYYY-MM-DD'), 'TELEMEDICINA', 'Plataforma Web', '84999000-1');
+INSERT INTO BONO VALUES (80510, '16234567-8', '15123456-7', 'PL-ORO-24', TO_DATE('2026-01-28', 'YYYY-MM-DD'), 'AMBULATORIA', 'Sucursal Sur', '85000111-2');
+
+-- ==========================================
+-- DETALLES DEL BONO (20 registros repartidos)
+-- ==========================================
+-- Bono 501 (5 Detalles)
+INSERT INTO DETALLE_BONO VALUES (80501, '302008', 3500, 2500, 1, 3500);
+INSERT INTO DETALLE_BONO VALUES (80501, '302015', 4200, 3000, 1, 4200);
+INSERT INTO DETALLE_BONO VALUES (80501, '302050', 3100, 2200, 1, 3100);
+INSERT INTO DETALLE_BONO VALUES (80501, '101003', 35000, 25000, 1, 35000);
+INSERT INTO DETALLE_BONO VALUES (80501, '101004', 30000, 20000, 1, 30000);
+
+-- Bono 502 (2 Detalles)
+INSERT INTO DETALLE_BONO VALUES (80502, '101003', 38000, 28000, 1, 38000);
+INSERT INTO DETALLE_BONO VALUES (80502, '401010', 45000, 35000, 1, 45000);
+
+-- Bono 503 (2 Detalles)
+INSERT INTO DETALLE_BONO VALUES (80503, '401020', 25000, 15000, 1, 25000);
+INSERT INTO DETALLE_BONO VALUES (80503, '601001', 18000, 10000, 1, 18000);
+
+-- Bono 504 (2 Detalles)
+INSERT INTO DETALLE_BONO VALUES (80504, '501005', 95000, 75000, 1, 95000);
+INSERT INTO DETALLE_BONO VALUES (80504, '401010', 45000, 35000, 1, 45000);
+
+-- Bono 505 (2 Detalles)
+INSERT INTO DETALLE_BONO VALUES (80505, '501010', 160000, 120000, 1, 160000);
+INSERT INTO DETALLE_BONO VALUES (80505, '101004', 32000, 22000, 1, 32000);
+
+-- Bono 506 (2 Detalles)
+INSERT INTO DETALLE_BONO VALUES (80506, '302008', 3600, 2600, 1, 3600);
+INSERT INTO DETALLE_BONO VALUES (80506, '302015', 4500, 3500, 1, 4500);
+
+-- Bono 507 (2 Detalles)
+INSERT INTO DETALLE_BONO VALUES (80507, '401010', 42000, 32000, 1, 42000);
+INSERT INTO DETALLE_BONO VALUES (80507, '501005', 90000, 70000, 1, 90000);
+
+-- Bono 508 (1 Detalle)
+INSERT INTO DETALLE_BONO VALUES (80508, '101003', 40000, 30000, 1, 40000);
+
+-- Bono 509 (1 Detalle)
+INSERT INTO DETALLE_BONO VALUES (80509, '101004', 28000, 18000, 1, 28000);
+
+-- Bono 510 (1 Detalle)
+INSERT INTO DETALLE_BONO VALUES (80510, '601001', 20000, 15000, 1, 20000);
+
+-- Creación tabla REPORTE
+CREATE TABLE REPORTE (
+    NRO_BONO NUMBER(5),
+    RUT NUMBER(8),
+    DIGITO_VERIFICADOR VARCHAR2(1),
+    NOMBRE VARCHAR2(100),
+    EMAIL VARCHAR2(50),
+    ANNO_BONO NUMBER(4),
+    CANTIDAD VARCHAR2(20)
+);
+
+INSERT INTO REPORTE(NRO_BONO, RUT, DIGITO_VERIFICADOR, NOMBRE, EMAIL, ANNO_BONO, CANTIDAD)
+
+SELECT 
+    b.correlativo_bono,
+    SUBSTR(ben.rut_beneficiario, 1, INSTR(ben.rut_beneficiario, '-')-1)AS RUT,
+    SUBSTR(ben.rut_beneficiario, INSTR(ben.rut_beneficiario, '-')+1, 1) AS DIGITOV,
+    ben.primer_nombre ||' '|| ben.segundo_nombre ||' '|| ben.primer_apellido ||' '|| ben.segundo_apellido,
+    LOWER(SUBSTR(ben.primer_nombre, 1, 1) ||'.'|| ben.primer_apellido || '@oracle.com'),
+    EXTRACT(YEAR FROM b.fecha_emision),
+    CASE SUM(db.cantidad_prestaciones)
+        WHEN 1 THEN 'UNO'
+        WHEN 2 THEN 'DOS'
+        WHEN 3 THEN 'TRES'
+        ELSE 'MÁS DE TRES'
+    END AS CANTIDAD_PRESTACIONES
+FROM bono b
+JOIN beneficiario ben ON ben.rut_beneficiario = b.rut_beneficiario
+JOIN detalle_bono db ON db.correlativo_bono = b.correlativo_bono
+GROUP BY 
+    b.correlativo_bono,
+    SUBSTR(ben.rut_beneficiario, 1, INSTR(ben.rut_beneficiario, '-')-1),
+    SUBSTR(ben.rut_beneficiario, INSTR(ben.rut_beneficiario, '-')+1, 1),
+    ben.primer_nombre ||' '|| ben.segundo_nombre ||' '|| ben.primer_apellido ||' '|| ben.segundo_apellido,
+    LOWER(SUBSTR(ben.primer_nombre, 1, 1) ||'.'|| ben.primer_apellido || '@oracle.com'),
+    EXTRACT(YEAR FROM b.fecha_emision);
+    
+COMMIT;
